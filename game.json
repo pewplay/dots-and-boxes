@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Dots and Boxes",
-  "description": "Draw lines between dots, close boxes to claim them and outsmart the computer or a friend in this pen-and-paper classic. Free in your browser.",
-  "about": "Dots and Boxes is the classic pencil-and-paper game, now on a clean notebook-style grid. Players take turns drawing one line between two neighboring dots. Whoever draws the fourth side of a box claims it, colors it in and must draw another line right away. When every box is taken, the player with the most boxes wins.\n\nThe game looks simple, but it is all about timing. Early on you try not to draw the third side of any box, because that hands it to your opponent. Later, someone is forced to open a chain of boxes, and choosing which chain to give away decides the game.\n\nPlay on a 3×3, 4×4, 5×5 or 6×6 board against the computer at three difficulty levels, or challenge a friend on the same device.",
-  "howToPlay": "Tap between two neighboring dots to draw a line. If your line completes the fourth side of a box, the box is yours and you play again. Avoid drawing the third side of a box unless you have no choice. When all boxes are claimed, the player with more boxes wins.",
+  "description": "Draw lines between dots, close boxes to claim them and outsmart the computer, a friend or an online rival. Free in your browser.",
+  "about": "Dots and Boxes is the classic pencil-and-paper game, now on a clean notebook-style grid. Players take turns drawing one line between two neighboring dots. Whoever draws the fourth side of a box claims it, colors it in and must draw another line right away. When every box is taken, the player with the most boxes wins.\n\nThe game looks simple, but it is all about timing. Early on you try not to draw the third side of any box, because that hands it to your opponent. Later, someone is forced to open a chain of boxes, and choosing which chain to give away decides the game.\n\nPlay on a 3×3, 4×4, 5×5 or 6×6 board against the computer at three difficulty levels, challenge a friend on the same device, or play online with a code.",
+  "howToPlay": "Tap between two neighboring dots to draw a line. If your line completes the fourth side of a box, the box is yours and you play again. Avoid drawing the third side of a box unless you have no choice. When all boxes are claimed, the player with more boxes wins. The Hint button suggests a line.",
   "controls": [
     {
       "input": "Click / Tap",
@@ -12,6 +12,14 @@
     {
       "input": "Mouse over",
       "action": "Preview the line"
+    },
+    {
+      "input": "Arrow keys + Enter",
+      "action": "Move between lines and draw"
+    },
+    {
+      "input": "Hint button",
+      "action": "Suggest a line"
     },
     {
       "input": "Esc / P",
@@ -44,7 +52,9 @@
     "pen and paper",
     "strategy",
     "two player",
-    "classic"
+    "classic",
+    "online",
+    "multiplayer"
   ],
   "author": "PewPlay",
   "playMode": "Both",
