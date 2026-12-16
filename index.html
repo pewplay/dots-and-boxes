@@ -41,22 +41,39 @@
   </svg>
 
   <main id="app">
-    <div id="hud" class="hidden" aria-live="polite">
-      <span id="hud-turn" class="chip turn"></span>
-      <span id="hud-score" class="chip"></span>
-      <span id="hud-left" class="chip"></span>
-    </div>
-
     <section id="stage" class="hidden" aria-label="Dots and Boxes board">
-      <p id="result" aria-live="polite"></p>
       <div id="board" role="group" aria-label="Grid of dots. Choose a gap between two neighboring dots to draw a line."></div>
+      <p id="result" aria-live="polite"></p>
       <div id="controls">
         <button id="btn-hint" class="pp-btn small" type="button">Hint</button>
         <span id="hint"></span>
       </div>
     </section>
 
+    <div id="hud" class="hidden">
+      <div id="hud-mode">
+        <div class="mode-name" id="hud-mode-name">vs Computer</div>
+        <div class="mode-sub" id="hud-mode-sub">4×4 · 16 boxes left</div>
+      </div>
+      <div id="scoreboard" aria-live="off">
+        <div class="sb-side left" id="sb-side-l">
+          <div class="sb-name" id="sb-name-l">● You</div>
+          <div class="sb-score" id="sb-score-l">0</div>
+        </div>
+        <div class="sb-mid"><span id="sb-turn">Your turn</span></div>
+        <div class="sb-side right" id="sb-side-r">
+          <div class="sb-name" id="sb-name-r">■ Computer</div>
+          <div class="sb-score" id="sb-score-r">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ping" class="hidden"><span class="dot">●</span> <span id="ping-ms">– ms</span></div>
+
     <div class="topbar">
+      <button id="btn-fullscreen" class="pp-iconbtn" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
       <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
       </button>
@@ -71,7 +88,7 @@
           <svg class="pp-icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-dots"/></svg>
           <div>
             <h1 id="start-title" class="pp-start-title">Dots and Boxes</h1>
-            <p class="pp-start-lead">The pen-and-paper classic on a notebook grid: draw one line at a time, close a box to claim it and play again. Most boxes wins.</p>
+            <p class="pp-start-lead">The pen-and-paper classic on a notebook grid: draw one line at a time, close a box to claim it and play again. Most boxes wins. Tap between two dots; the red button top-right is fullscreen.</p>
           </div>
         </header>
         <div class="pp-modes">

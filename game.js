@@ -11,7 +11,11 @@
    arbitrates). Dots and Boxes is turn-based, so there is no
    pewplay-net.js / latency rule 4a and no lag-test: the board is
    public, the guest sends only the line it wants to draw and the host
-   validates turn and edge, then broadcasts the board. */
+   validates turn and edge, then broadcasts the board. Zero-bar HUD on
+   the notebook page: mode panel top-left, big coral-vs-blue scoreboard
+   top-centre, red fullscreen + pause/sound top-right (fullscreen also
+   in the menu), mini ping bottom-left online only (ping/pong probes
+   older clients simply ignore). */
 (function () {
   'use strict';
   var GAME_ID = 'dots-and-boxes';
@@ -75,7 +79,11 @@
   function $(id) { return document.getElementById(id); }
   var startEl = $('start'), stageEl = $('stage'), hudEl = $('hud'), overlayEl = $('overlay');
   var resultEl = $('result'), hintEl = $('hint'), recordEl = $('record'), boardEl = $('board');
-  var hudTurn = $('hud-turn'), hudScore = $('hud-score'), hudLeft = $('hud-left');
+  var hudModeName = $('hud-mode-name'), hudModeSub = $('hud-mode-sub');
+  var sbNameL = $('sb-name-l'), sbNameR = $('sb-name-r');
+  var sbScoreL = $('sb-score-l'), sbScoreR = $('sb-score-r'), sbTurn = $('sb-turn');
+  var sbSideL = $('sb-side-l'), sbSideR = $('sb-side-r');
+  var pingEl = $('ping'), pingMs = $('ping-ms'), btnFs = $('btn-fullscreen');
 
   /* ---------- state ---------- */
   var mode = 'cpu';                 // cpu | duo | online
@@ -338,12 +346,18 @@
       if (again) again.focus({ preventScroll: true });
     }
     var leftBoxes = N * N - v.scores[0] - v.scores[1];
-    hudTurn.textContent = v.phase !== 'play' ? 'Game over'
-      : MARKS[v.turn] + ' ' + n[v.turn] + (myTurn() && mode !== 'duo' ? ' — your turn' : ' to play');
-    hudScore.textContent = n.map(function (nm, p) {
-      return MARKS[p] + ' ' + nm + ' ' + v.scores[p];
-    }).join(' · ');
-    hudLeft.textContent = N + '×' + N + ' · ' + leftBoxes + (leftBoxes === 1 ? ' box' : ' boxes') + ' left';
+    hudModeName.textContent = mode === 'cpu' ? 'vs Computer · ' + LEVELS[level]
+      : mode === 'duo' ? '2 players' : 'Online';
+    hudModeSub.textContent = N + '×' + N + ' · ' + leftBoxes + (leftBoxes === 1 ? ' box' : ' boxes') + ' left';
+    sbNameL.textContent = MARKS[0] + ' ' + n[0];
+    sbNameR.textContent = MARKS[1] + ' ' + n[1];
+    sbScoreL.textContent = v.scores[0];
+    sbScoreR.textContent = v.scores[1];
+    sbSideL.classList.toggle('active', v.phase === 'play' && v.turn === 0);
+    sbSideR.classList.toggle('active', v.phase === 'play' && v.turn === 1);
+    sbTurn.textContent = v.phase !== 'play' ? 'Game over'
+      : myTurn() && mode !== 'duo' ? 'Your turn'
+      : n[v.turn] + ' to play';
     hintEl.textContent = v.phase !== 'play' ? ''
       : myTurn() ? 'Tap between two dots to draw a line. Close a box to play again.'
       : mode === 'cpu' ? 'Computer is thinking…'
@@ -383,6 +397,7 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+      if (e.key === 'Escape' && fsElement()) return; // Esc leaves fullscreen, no pause
       if (panelOpen && paused) { hidePanel(); e.preventDefault(); return; }
       if (playing && !panelOpen) { pauseGame(); e.preventDefault(); }
       return;
@@ -452,6 +467,41 @@
       'Main menu', openMenu);
   }
 
+  /* ---------- mini ping (online only) ---------- */
+  var pingRtt = null, pingTimer = null;
+  function updatePing() {
+    var show = playing && mode === 'online' && pingRtt != null;
+    pingEl.classList.toggle('hidden', !show);
+    if (show) {
+      var ms = Math.round(pingRtt);
+      pingMs.textContent = ms + ' ms';
+      pingEl.className = ms <= 150 ? '' : ms <= 400 ? 'warn' : 'bad';
+    }
+  }
+  function sendMsg(m) {
+    if (!room) return;
+    if (!room.sendDirect(m, { reliable: true })) room.send(m.k, m);
+  }
+  function pingProbe() { sendMsg({ k: 'ping', t: performance.now() }); }
+  function pingReceive(msg) {
+    if (msg.k === 'ping') { sendMsg({ k: 'pong', t: msg.t }); return true; }
+    if (msg.k === 'pong') {
+      if (msg.t) { var r = performance.now() - msg.t; pingRtt = pingRtt == null ? r : pingRtt + (r - pingRtt) * 0.4; updatePing(); }
+      return true;
+    }
+    return false;
+  }
+  function startPing() {
+    pingRtt = null; updatePing();
+    pingProbe();
+    if (pingTimer) clearInterval(pingTimer);
+    pingTimer = setInterval(pingProbe, 2000);
+  }
+  function stopPing() {
+    if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
+    pingRtt = null; updatePing();
+  }
+
   /* ---------- online: host arbitrates (turn-based) ---------- */
   function snapshot() {
     return {
@@ -516,6 +566,7 @@
       lastPeerSeen = performance.now();
       var d = m.d || m;
       if (!d.k && m.type) d = { k: m.type, edge: d.edge };
+      if (pingReceive(d)) return;
       hostReceive(d);
     }
     r.on('event', onMsg);
@@ -527,6 +578,7 @@
         }
       });
     });
+    startPing();
     r.on('player-left', function () { leftAlone('Your rival left the game.'); });
     r.on('closed', function (ev) { if (ev && ev.reason !== 'left') leftAlone('The game was closed.'); });
   }
@@ -535,6 +587,7 @@
     showPanel('Online', 'Game over', text, 'Main menu', openMenu, 'Main menu', openMenu);
   }
   function leaveOnline() {
+    stopPing();
     if (room) { var r = room; room = null; try { r.leave(); } catch (e) {} }
   }
 
@@ -569,7 +622,10 @@
         'Resume', hidePanel, 'Leave game', openMenu);
     } else {
       paused = true;
-      showPanel('Paused', 'Dots and Boxes', hudScore.textContent + ' · ' + hudLeft.textContent + '.',
+      var pn = names();
+      showPanel('Paused', 'Dots and Boxes',
+        MARKS[0] + ' ' + pn[0] + ' ' + v.scores[0] + ' · ' + MARKS[1] + ' ' + pn[1] + ' ' + v.scores[1] +
+        ' · ' + v.N + '×' + v.N + ' board.',
         'Resume', hidePanel, 'Main menu', openMenu);
     }
   }
@@ -619,6 +675,33 @@
     if (!muted) sClick();
   });
   syncSound(); updateRecord();
+
+  /* fullscreen: red button inside the game, also in the menu.
+     Safari iPhone has no element fullscreen: button hidden.
+     If the request is refused (iframe without allowfullscreen) it hides. */
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    sClick();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+    btnFs.blur();
+  });
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {

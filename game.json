@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Dots and Boxes",
   "description": "Draw lines between dots, close boxes to claim them and outsmart the computer, a friend or an online rival. Free in your browser.",
-  "about": "Dots and Boxes is the classic pencil-and-paper game, now on a clean notebook-style grid. Players take turns drawing one line between two neighboring dots. Whoever draws the fourth side of a box claims it, colors it in and must draw another line right away. When every box is taken, the player with the most boxes wins.\n\nThe game looks simple, but it is all about timing. Early on you try not to draw the third side of any box, because that hands it to your opponent. Later, someone is forced to open a chain of boxes, and choosing which chain to give away decides the game.\n\nPlay on a 3×3, 4×4, 5×5 or 6×6 board against the computer at three difficulty levels, challenge a friend on the same device, or play online with a code.",
-  "howToPlay": "Tap between two neighboring dots to draw a line. If your line completes the fourth side of a box, the box is yours and you play again. Avoid drawing the third side of a box unless you have no choice. When all boxes are claimed, the player with more boxes wins. The Hint button suggests a line.",
+  "about": "Dots and Boxes is the classic pencil-and-paper game, now on a cream notebook page, coral ● against blue ■. Players take turns drawing one line between two neighboring dots. Whoever draws the fourth side of a box claims it, colors it in and must draw another line right away. When every box is taken, the player with the most boxes wins.\n\nThe game looks simple, but it is all about timing. Early on you try not to draw the third side of any box, because that hands it to your opponent. Later, someone is forced to open a chain of boxes, and choosing which chain to give away decides the game.\n\nPlay on a 3×3, 4×4, 5×5 or 6×6 board against the computer at three difficulty levels, challenge a friend on the same device, or play online with a code or a quick match — a small ping readout sits bottom-left while you play online.",
+  "howToPlay": "Tap or click between two neighboring dots to draw a line. If your line completes the fourth side of a box, the box is yours and you play again. Avoid drawing the third side of a box unless you have no choice. When all boxes are claimed, the player with more boxes wins. The scoreboard at the top shows both scores and whose turn it is; the Hint button suggests a line. The red button top-right switches fullscreen on and off.",
   "controls": [
     {
       "input": "Click / Tap",
@@ -22,8 +22,12 @@
       "action": "Suggest a line"
     },
     {
+      "input": "Red button (top-right)",
+      "action": "Enter or leave fullscreen"
+    },
+    {
       "input": "Esc / P",
-      "action": "Pause"
+      "action": "Pause (Esc leaves fullscreen first)"
     }
   ],
   "tips": [
@@ -44,6 +48,10 @@
     {
       "question": "What happens when I close a box?",
       "answer": "You claim the box and immediately draw another line. You can keep going as long as each new line closes a box."
+    },
+    {
+      "question": "Can I play Dots and Boxes online against a friend?",
+      "answer": "Yes. Choose Online, share the room code with a friend or take a quick match. A small ping readout in the bottom-left corner shows the connection speed while you play."
     }
   ],
   "category": "Board",
