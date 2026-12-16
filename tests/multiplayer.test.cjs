@@ -72,9 +72,12 @@ function pickEdge(edges, N) {
       taken: b.classList.contains('p1') ? 1 : b.classList.contains('p2') ? 2 : 0,
     }));
     return {
-      hudTurn: document.getElementById('hud-turn').textContent,
-      hudScore: document.getElementById('hud-score').textContent,
-      hudLeft: document.getElementById('hud-left').textContent,
+      hudTurn: ((document.querySelector('.sb-side.active .sb-name') || {}).textContent || '') + ' ' +
+        document.getElementById('sb-turn').textContent.replace(/^Y/, 'y'),
+      hudScore: document.getElementById('sb-name-l').textContent + ' ' + document.getElementById('sb-score-l').textContent +
+        ' · ' + document.getElementById('sb-name-r').textContent + ' ' + document.getElementById('sb-score-r').textContent,
+      hudLeft: document.getElementById('hud-mode-sub').textContent,
+      ping: document.getElementById('ping').classList.contains('hidden') ? '' : document.getElementById('ping-ms').textContent,
       result: document.getElementById('result').textContent,
       hint: document.getElementById('hint').textContent,
       edges,
@@ -95,7 +98,8 @@ function pickEdge(edges, N) {
     && /Rival to play/.test(j.hudTurn) && /Waiting/.test(j.hint)
     && /first line/.test(j.result) && /3×3 · 9 boxes left/.test(j.hudLeft)
     && /your turn/.test(jh.hudTurn) && /first line/.test(jh.result);
-  console.log('join ok', joinOk);
+  console.log('join ok', joinOk, 'ping host', jh.ping, 'guest', j.ping);
+  const pingOk = /\d+ ms/.test(jh.ping) && /\d+ ms/.test(j.ping);
 
   async function fullMatch(label) {
     let moves = 0, idle = 0;
@@ -140,7 +144,7 @@ function pickEdge(edges, N) {
     await show(label + ' over');
     return ok;
   }
-  let ok1 = joinOk && await fullMatch('m1');
+  let ok1 = joinOk && pingOk && await fullMatch('m1');
   console.log('match1 ok', ok1);
 
   let ok2 = false;

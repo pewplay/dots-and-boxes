@@ -6,7 +6,7 @@ Draw lines between dots, close boxes to claim them and outsmart the computer, a 
 
 ## How to play
 
-Tap between two neighboring dots to draw a line. If your line completes the fourth side of a box, the box is yours and you play again. Avoid drawing the third side of a box unless you have no choice. When all boxes are claimed, the player with more boxes wins. The Hint button suggests a line.
+Tap or click between two neighboring dots to draw a line. If your line completes the fourth side of a box, the box is yours and you play again. Avoid drawing the third side of a box unless you have no choice. When all boxes are claimed, the player with more boxes wins. The scoreboard at the top shows both scores and whose turn it is; the Hint button suggests a line. The red button top-right switches fullscreen on and off.
 
 | Input | Action |
 |---|---|
@@ -14,7 +14,8 @@ Tap between two neighboring dots to draw a line. If your line completes the four
 | Mouse over | Preview the line |
 | Arrow keys + Enter | Move between lines and draw |
 | Hint button | Suggest a line |
-| Esc / P | Pause |
+| Red button (top-right) | Enter or leave fullscreen |
+| Esc / P | Pause (Esc leaves fullscreen first) |
 
 ## Run it locally
 
