@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Dots and Boxes",
-  "description": "Draw lines between dots, close boxes to claim them and outsmart the computer, a friend or an online rival. Free in your browser.",
-  "about": "Dots and Boxes is the classic pencil-and-paper game, now on a cream notebook page, coral ● against blue ■. Players take turns drawing one line between two neighboring dots. Whoever draws the fourth side of a box claims it, colors it in and must draw another line right away. When every box is taken, the player with the most boxes wins.\n\nThe game looks simple, but it is all about timing. Early on you try not to draw the third side of any box, because that hands it to your opponent. Later, someone is forced to open a chain of boxes, and choosing which chain to give away decides the game.\n\nPlay on a 3×3, 4×4, 5×5 or 6×6 board against the computer at three difficulty levels, challenge a friend on the same device, or play online with a code or a quick match — a small ping readout sits bottom-left while you play online.",
-  "howToPlay": "Tap or click between two neighboring dots to draw a line. If your line completes the fourth side of a box, the box is yours and you play again. Avoid drawing the third side of a box unless you have no choice. When all boxes are claimed, the player with more boxes wins. The scoreboard at the top shows both scores and whose turn it is; the Hint button suggests a line. The red button top-right switches fullscreen on and off.",
+  "seoTitle": "Dots and Boxes: Free 2 Player Game Online",
+  "description": "Dots and Boxes free online: draw lines, close boxes and claim the most to beat the computer, a friend on one device or an online rival.",
+  "about": "Dots and Boxes is the classic pencil-and-paper game, now on a cream notebook page, coral ● against blue ■. Players take turns drawing one line between two neighboring dots. Whoever draws the fourth side of a box claims it, colors it in and must draw another line right away. When every box is taken, the player with the most boxes wins.\n\nThe game looks simple, but it is all about timing. Early on you try not to draw the third side of any box, because that hands it to your opponent. Later, someone is forced to open a chain of boxes, and choosing which chain to give away decides the game.\n\nPlay on a 3×3, 4×4, 5×5 or 6×6 board against the computer at three difficulty levels, challenge a friend on the same device, or play online with a code or a quick match.",
+  "howToPlay": "The goal of Dots and Boxes is to claim more boxes than your opponent. Players take turns drawing one line between two neighbouring dots by tapping or clicking. If your line completes the fourth side of a box, you claim it and must draw another line right away. You keep playing for as long as each new line closes a box.\n\nThe game ends when every box is taken, and the player with more boxes wins. Early on, avoid drawing the third side of a box unless you have no choice. Boards come in 3×3, 4×4, 5×5 and 6×6 sizes. Play against the computer at three levels, a friend on the same device, or online with a code or quick match. A Hint button suggests a line.",
   "controls": [
     {
       "input": "Click / Tap",
@@ -38,6 +39,14 @@
   ],
   "faq": [
     {
+      "question": "How do you win at Dots and Boxes?",
+      "answer": "Finish with more boxes than your opponent. Avoid giving away third sides early, then think carefully about which chain of boxes to open once safe moves run out."
+    },
+    {
+      "question": "What board sizes does Dots and Boxes offer?",
+      "answer": "You can choose a 3×3, 4×4, 5×5 or 6×6 board. All of them follow the same rules, and the computer is available at three difficulty levels."
+    },
+    {
       "question": "Is Dots and Boxes free to play?",
       "answer": "Yes. Dots and Boxes is free and runs in your browser, with no download or sign-up."
     },
@@ -51,7 +60,7 @@
     },
     {
       "question": "Can I play Dots and Boxes online against a friend?",
-      "answer": "Yes. Choose Online, share the room code with a friend or take a quick match. A small ping readout in the bottom-left corner shows the connection speed while you play."
+      "answer": "Yes. Choose Online, share the room code with a friend or take a quick match."
     }
   ],
   "category": "Board",
